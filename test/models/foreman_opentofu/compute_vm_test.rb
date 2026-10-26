@@ -52,8 +52,10 @@ module ForemanOpentofu
 
     test 'reload updates the VM state used by the power UI' do
       provider = mock('provider')
-      original = ComputeVM.new(provider, 'identity' => 'vm-1', 'power_state' => 'on')
-      refreshed = ComputeVM.new(provider, 'identity' => 'vm-1', 'power_state' => 'off')
+      provider.stubs(:tofu_provider).returns(ProviderTypeManager.find('stackit'))
+
+      original = ComputeVM.new(provider, 'identity' => 'vm-1', 'status' => 'on')
+      refreshed = ComputeVM.new(provider, 'identity' => 'vm-1', 'status' => 'off')
       provider.expects(:find_vm_by_uuid).with('vm-1').returns(refreshed)
 
       assert_same original, original.reload
