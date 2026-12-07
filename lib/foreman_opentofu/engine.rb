@@ -59,6 +59,7 @@ module ForemanOpentofu
       ::Api::V2::ComputeResourcesController.include ForemanOpentofu::Controller::Parameters::ComputeResource
       ::ComputeResourcesVmsController.include ForemanOpentofu::ComputeResourcesVmsController
       ::Host::Managed.include Orchestration::Tofu::Compute
+      ::Host::Managed.prepend ForemanOpentofu::HostClone unless ::Host::Managed < ForemanOpentofu::HostClone
       ::Authorizer.prepend ForemanOpentofu::AuthorizerPowerOverride unless ::Authorizer < ForemanOpentofu::AuthorizerPowerOverride
       ::HostsController.prepend ForemanOpentofu::HostsControllerPowerOverride unless ::HostsController < ForemanOpentofu::HostsControllerPowerOverride
       if defined?(::Api::V2::HostsController) && !(::Api::V2::HostsController < ForemanOpentofu::Api::V2::HostsControllerPowerOverride)
